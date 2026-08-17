@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Workshop Assessment :: Strict Audit & Leaderboard</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-orange-600/20 border border-orange-500/30 rounded-xl text-orange-400">
+          <i data-lucide="git-merge" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            Day 4 Assessment Audit <span class="text-xs px-2 py-0.5 bg-orange-500/20 text-orange-400 border border-orange-500/30 rounded-md font-mono">Strict Evaluation</span>
+          </h1>
+          <p class="text-xs text-slate-400">Collaborative Git Flow, Progressive Commits & Code Review</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono rounded-full flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span> 20 Unique Repos Evaluated
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- KPI STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Class Average</div>
+        <div class="text-3xl font-extrabold text-orange-400">16.3 <span class="text-sm font-normal text-slate-500 font-mono">/ 20</span></div>
+        <div class="mt-2 text-xs text-slate-400">Overall Benchmark: <span class="text-slate-200 font-semibold font-mono">81.5%</span></div>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Highest Score Awarded</div>
+        <div class="text-3xl font-extrabold text-emerald-400">19.0 <span class="text-sm font-normal text-slate-500 font-mono">/ 20</span></div>
+        <div class="mt-2 text-xs text-slate-400">Top Teams: <span class="text-slate-200 font-semibold">TEAM_ROCK &amp; Alpha-coders</span></div>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">2-Member Teams</div>
+        <div class="text-3xl font-extrabold text-indigo-400">5 <span class="text-sm font-normal text-slate-500 font-mono">Teams</span></div>
+        <div class="mt-2 text-xs text-slate-400">Evaluated out of 2 roles (zero penalty)</div>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Strict Violations</div>
+        <div class="text-3xl font-extrabold text-rose-400">4 <span class="text-sm font-normal text-slate-500 font-mono">Teams</span></div>
+        <div class="mt-2 text-xs text-slate-400">Direct main pushes / 1-commit dumps</div>
+      </div>
+    </div>
+
+    <!-- STRICT AUDIT POLICY BANNER -->
+    <div class="bg-gradient-to-r from-slate-900 to-slate-900/60 p-4 rounded-2xl border border-slate-800 mb-8 text-xs text-slate-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="font-bold text-white flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-orange-400"></i> Strict Evaluation Rubric:
+        </div>
+        <p class="text-slate-400">
+          • <strong class="text-slate-200">Setup (4 pts):</strong> `rm -rf .git`, rename `team_code`, update `.gitkeep`, push `main`. <br>
+          • <strong class="text-slate-200">Branching &amp; PRs (8 pts):</strong> Feature branches mandatory; direct pushes to `main` heavily penalized. <br>
+          • <strong class="text-slate-200">Progressive Commits (6 pts):</strong> Exactly 3 atomic commits required per role with proper messages. <br>
+          • <strong class="text-slate-200">Integration (2 pts):</strong> Main branch working cleanly without merge conflicts.
+        </p>
+      </div>
+      <div class="px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-slate-400 font-mono shrink-0">
+        Max Possible: <strong class="text-orange-400">20.0 pts</strong>
+      </div>
+    </div>
+
+    <!-- SEARCH & FILTER TOOLBAR -->
+    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+      <div class="relative w-full md:w-96">
+        <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5"></i>
+        <input id="searchInput" type="text" placeholder="Search team, leader, or member name..." 
+               class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-orange-500 transition">
+      </div>
+
+      <div class="flex items-center gap-2 w-full md:w-auto overflow-x-auto">
+        <button onclick="filterStatus('all')" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-orange-600 text-white transition">All Teams (20)</button>
+        <button onclick="filterStatus('top')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Top Tier ≥18 (7)</button>
+        <button onclick="filterStatus('2p')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">2-Member Groups (5)</button>
+        <button onclick="filterStatus('needs-fix')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Needs Remediation &lt;14 (4)</button>
+      </div>
+    </div>
+
+    <!-- TEAMS GRID -->
+    <div id="teamsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+
+  </main>
+
+  <!-- MODAL FOR REVISION & LEARNING LINKS -->
+  <div id="revisionModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2.5 text-orange-400 font-bold text-lg">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          <span>Specific Revision Topics &amp; Workshop Fixes</span>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="py-4 space-y-4 text-sm text-slate-300" id="modalContent"></div>
+      <div class="pt-4 border-t border-slate-800 text-right">
+        <button onclick="closeModal()" class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-medium rounded-xl text-xs transition">Close Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const teamsData = [
+      {
+        id: 1,
+        teamName: "TEAM_ROCK",
+        leader: "ANIKET PANDEY",
+        repo: "https://github.com/aniketpandey9570/TEAM_ROCK.git",
+        score: 19.0,
+        percentile: 95.0,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.0 / 4.0",
+          m1: { name: "HARSHIT KUMAR JHA", role: "HTML", marks: "2.0 / 2.0 (3 Commits)" },
+          m2: { name: "RISHAB RAJ", role: "CSS", marks: "2.0 / 2.0 (3 Commits)" },
+          m3: { name: "ANIKET PANDEY", role: "JS", marks: "2.0 / 2.0 (3 Commits)" },
+          prAndMerge: "4.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Step 1 Setup:</span> Kept default folder name <code class='text-orange-300 bg-slate-900 px-1 py-0.5 rounded'>team_code</code> instead of renaming it to <code class='text-orange-300 bg-slate-900 px-1 py-0.5 rounded'>TEAM_ROCK</code>.",
+          "<span class='text-emerald-400 font-mono'>[Praise]:</span> Flawless 3 progressive commits per member and clean PR reviews."
+        ],
+        revisionTopic: "day1_to_3_git.html#day2-connect",
+        chapterName: "Day 1 & 2: Setup and Folder Structure"
+      },
+      {
+        id: 2,
+        teamName: "Alpha-coders",
+        leader: "Rajababu Kumar",
+        repo: "https://github.com/officials-dev-raja-hub/Alpha-coders.git",
+        score: 19.0,
+        percentile: 95.0,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.5 / 4.0",
+          m1: { name: "Anurag Singh", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Dipanshu Kumar", role: "CSS", marks: "2.0 / 2.0" },
+          m3: { name: "Hitesh Sharma", role: "JS", marks: "2.0 / 2.0" },
+          prAndMerge: "3.5 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-0.5 pt] Remote Origin:</span> Initial push had remote tracking collision before rebinding origin URL.",
+          "<span class='text-rose-400 font-mono'>[-0.5 pt] PR Description:</span> Empty PR descriptions without summary of changes."
+        ],
+        revisionTopic: "day1_to_3_git.html#day3-create-pr",
+        chapterName: "Day 3: Pull Request Descriptions"
+      },
+      {
+        id: 3,
+        teamName: "codex-",
+        leader: "Priyaditya",
+        repo: "https://github.com/Priyaditya/codex-.git",
+        score: 18.5,
+        percentile: 85.0,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "4.0 / 4.0",
+          m1: { name: "Yash", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Prem", role: "CSS", marks: "2.0 / 2.0" },
+          m3: { name: "Himanshu", role: "JS", marks: "2.0 / 2.0" },
+          prAndMerge: "2.5 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] Merge Conflict:</span> Encountered conflict during JS merge; resolved with unnecessary extra merge commits instead of pulling latest main."
+        ],
+        revisionTopic: "day1_to_3_git.html#day3-resolve-conflicts",
+        chapterName: "Day 3: Resolving Merge Conflicts"
+      },
+      {
+        id: 4,
+        teamName: "Team_Beta",
+        leader: "Sontu Rana",
+        repo: "https://github.com/sonturana12-code890/Team_Beta.git",
+        score: 18.5,
+        percentile: 85.0,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "4.0 / 4.0",
+          m1: { name: "Sontu Rana", role: "HTML", marks: "1.5 / 2.0" },
+          m2: { name: "Ramanand Kumar", role: "CSS", marks: "2.0 / 2.0" },
+          m3: { name: "Deepak Prasad", role: "JS", marks: "2.0 / 2.0" },
+          prAndMerge: "3.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-0.5 pt] Commit Syntax:</span> Commit 2 message written as `html home commit 2` (missing hyphens).",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Review Lag:</span> PRs merged simultaneously without sequential testing."
+        ],
+        revisionTopic: "day1_to_3_git.html#terminal",
+        chapterName: "Day 1: Staging & Commit Conventions"
+      },
+      {
+        id: 5,
+        teamName: "team-coder",
+        leader: "RANJEET KUMAR",
+        repo: "https://github.com/Ranjeet090/team-coder.git",
+        score: 18.0,
+        percentile: 72.5,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "4.0 / 4.0",
+          m1: { name: "RANJEET KUMAR", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "KIRTIMAN RAJ", role: "CSS", marks: "2.0 / 2.0" },
+          m3: { name: "RAJ GUPTA", role: "JS", marks: "2.0 / 2.0" },
+          prAndMerge: "2.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-2.0 pts] PR Protocol:</span> Member 3 self-merged their own Pull Request into main without Leader review/approval."
+        ],
+        revisionTopic: "day1_to_3_git.html#day3-pull-requests",
+        chapterName: "Day 3: PR Code Reviews & Permissions"
+      },
+      {
+        id: 6,
+        teamName: "devX",
+        leader: "Vansh Dhawan",
+        repo: "https://github.com/Vansh-Dhawan1207/devX.git",
+        score: 18.0,
+        percentile: 72.5,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.0 / 4.0",
+          m1: { name: "Nandini Jha", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Palak", role: "CSS", marks: "2.0 / 2.0" },
+          m3: { name: "Vansh Dhawan", role: "JS", marks: "2.0 / 2.0" },
+          prAndMerge: "3.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] TEAMINFO Missing:</span> Left `.gitkeep` completely empty instead of appending member names & roles.",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] PR Review:</span> Minimal commit logging during branch merge."
+        ],
+        revisionTopic: "day1_to_3_git.html#hidden",
+        chapterName: "Day 1: .gitkeep and Metadata"
+      },
+      {
+        id: 7,
+        teamName: "GODL",
+        leader: "VIKASH KUMAR SHARMA",
+        repo: "https://github.com/VikashSharma092/GODL.git",
+        score: 18.0,
+        percentile: 72.5,
+        isTwoMember: true,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "4.0 / 4.0",
+          m1: { name: "MANPREET SINGH", role: "HTML", marks: "3.0 / 3.0 (2-Member scale)" },
+          m2: { name: "ADITYA ANAND", role: "CSS", marks: "3.0 / 3.0 (2-Member scale)" },
+          m3: { name: "NO ONE", role: "JS", marks: "Exempt (2-Member Rule)" },
+          prAndMerge: "2.5 / 4.0",
+          siteIntegration: "1.5 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] PR Documentation:</span> Opened PRs with zero descriptions or testing proof.",
+          "<span class='text-rose-400 font-mono'>[-0.5 pt] Integration:</span> Since JS was omitted (allowed for 2 members), non-functional script tags were left in HTML."
+        ],
+        revisionTopic: "day1_to_3_git.html#day3-create-pr",
+        chapterName: "Day 3: Clean PR Documentation"
+      },
+      {
+        id: 8,
+        teamName: "Team-Nikhil-",
+        leader: "Nikhil Sharma",
+        repo: "https://github.com/nikhilsharma0109/Team-Nikhil-.git",
+        score: 17.5,
+        percentile: 62.5,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "4.0 / 4.0",
+          m1: { name: "Nikhil Sharma", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Shifali Khanna", role: "CSS", marks: "1.0 / 2.0" },
+          m3: { name: "Surbhi", role: "JS", marks: "2.0 / 2.0" },
+          prAndMerge: "3.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Branch Naming:</span> Trailing hyphens and capitalization used: `Team-Nikhil-`.",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Member 2 Commits:</span> Shifali Khanna missed progressive commit 3 exact syntax."
+        ],
+        revisionTopic: "day1_to_3_git.html#day2-create-branches",
+        chapterName: "Day 2: Branch Naming Conventions"
+      },
+      {
+        id: 9,
+        teamName: "Codex",
+        leader: "Prashant Kumar Sinha",
+        repo: "https://github.com/prashantsinhaofficial/Codex.git",
+        score: 17.0,
+        percentile: 57.5,
+        isTwoMember: true,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.0 / 4.0",
+          m1: { name: "Prashant Kumar Sinha", role: "HTML", marks: "3.0 / 3.0" },
+          m2: { name: "Ravin Mandal", role: "CSS", marks: "2.5 / 3.0" },
+          m3: { name: "NO ONE", role: "JS", marks: "Exempt (2-Member Rule)" },
+          prAndMerge: "2.5 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] File Deleted:</span> Deleted `.gitkeep` completely instead of editing with member details.",
+          "<span class='text-rose-400 font-mono'>[-0.5 pt] CSS Commits:</span> Ravin Mandal staged multiple files at once on commit 1.",
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] PR Review:</span> No review logs or PR comments before merge."
+        ],
+        revisionTopic: "day1_to_3_git.html#terminal",
+        chapterName: "Day 1: Staging Files Individually"
+      },
+      {
+        id: 10,
+        teamName: "franky",
+        leader: "Kartik",
+        repo: "https://github.com/kartikmhtodroid/franky.git",
+        score: 16.5,
+        percentile: 50.0,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "4.0 / 4.0",
+          m1: { name: "Prushotam", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Chahat", role: "CSS", marks: "2.0 / 2.0" },
+          m3: { name: "Kriti", role: "JS", marks: "0.5 / 2.0 (Only 2 Commits)" },
+          prAndMerge: "2.5 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] Member 3 Incomplete:</span> Kriti made only 2 commits instead of the mandatory 3 progressive commits.",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] PR Review:</span> Merged without code approval."
+        ],
+        revisionTopic: "day1_to_3_git.html#terminal",
+        chapterName: "Day 1: Progressive Staging"
+      },
+      {
+        id: 11,
+        teamName: "team-HARIOM",
+        leader: "Hari Om Pandey",
+        repo: "https://github.com/Hariom7765/team-HARIOM.git",
+        score: 16.5,
+        percentile: 50.0,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "2.5 / 4.0",
+          m1: { name: "Hari Om Pandey", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Manish Kumar", role: "CSS", marks: "1.5 / 2.0" },
+          m3: { name: "Deepak Kumar", role: "JS", marks: "1.5 / 2.0" },
+          prAndMerge: "3.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] Setup Collision:</span> Leader struggled with remote add origin; required force push on main.",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Commit Timing:</span> Progressive commits were made within 10 seconds of each other in a rushed batch."
+        ],
+        revisionTopic: "day1_to_3_git.html#day2-connect",
+        chapterName: "Day 2: Managing Remotes"
+      },
+      {
+        id: 12,
+        teamName: "space_z",
+        leader: "Sidharth Roy",
+        repo: "https://github.com/royboygaming/space_z.git",
+        score: 16.0,
+        percentile: 42.5,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "2.5 / 4.0",
+          m1: { name: "Sidharth Roy", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Smriti", role: "CSS", marks: "1.5 / 2.0" },
+          m3: { name: "Sagnik", role: "JS", marks: "1.5 / 2.0" },
+          prAndMerge: "3.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] Step 1 Setup:</span> Failed to rename `team_code` folder in project root.",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Commit Messages:</span> Inconsistent commit casing between CSS and JS."
+        ],
+        revisionTopic: "day1_to_3_git.html#day1-terminal",
+        chapterName: "Day 1: Project Initialization"
+      },
+      {
+        id: 13,
+        teamName: "trending-git-",
+        leader: "Ayush Kumar",
+        repo: "https://github.com/ayushkr1919-commits/trending-git-.git",
+        score: 15.5,
+        percentile: 37.5,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.5 / 4.0",
+          m1: { name: "Ayush Kumar", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Payal Kumari", role: "CSS", marks: "0.5 / 2.0 (Only 2 Commits)" },
+          m3: { name: "Shaniya Praveen", role: "JS", marks: "1.5 / 2.0" },
+          prAndMerge: "2.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] Payal Kumari:</span> Merged steps 2 and 3 into 1 commit (only 2 total commits).",
+          "<span class='text-rose-400 font-mono'>[-2.0 pts] PR Review:</span> Merged all 3 PRs without checking diffs or adding review remarks."
+        ],
+        revisionTopic: "day1_to_3_git.html#day3-pull-requests",
+        chapterName: "Day 3: Reviewing PR Diffs"
+      },
+      {
+        id: 14,
+        teamName: "ID-AZAD",
+        leader: "Azad Kuwar Prajapati",
+        repo: "https://github.com/azadkuwar/ID-AZAD.git",
+        score: 14.5,
+        percentile: 30.0,
+        isTwoMember: true,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "1.5 / 4.0",
+          m1: { name: "Aman Kumar Jha", role: "HTML", marks: "2.5 / 3.0" },
+          m2: { name: "Satish Kumar", role: "CSS", marks: "2.0 / 3.0" },
+          m3: { name: "NO ONE", role: "JS", marks: "Exempt (2-Member Rule)" },
+          prAndMerge: "3.0 / 4.0",
+          siteIntegration: "1.5 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-2.5 pts] Setup Violation:</span> Leader did NOT execute `rm -rf .git`, keeping previous repository commit history.",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] CSS File:</span> CSS contains duplicate selector overrides."
+        ],
+        revisionTopic: "day1_to_3_git.html#hidden",
+        chapterName: "Day 1: .git Clean Initialization"
+      },
+      {
+        id: 15,
+        teamName: "NEXT_GEN",
+        leader: "Shanyal Kumar",
+        repo: "https://github.com/Shanu567813/NEXT_GEN.git",
+        score: 14.5,
+        percentile: 30.0,
+        isTwoMember: false,
+        flagged: true,
+        breakdown: {
+          leaderSetup: "3.0 / 4.0",
+          m1: { name: "Shanyal Kumar", role: "HTML", marks: "1.5 / 2.0" },
+          m2: { name: "Sameer Raza", role: "CSS", marks: "2.0 / 2.0" },
+          m3: { name: "Deepak Kumar", role: "JS", marks: "0.5 / 2.0" },
+          prAndMerge: "1.5 / 4.0",
+          siteIntegration: "1.5 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Double Submission:</span> Form resubmitted due to role allocation error.",
+          "<span class='text-rose-400 font-mono'>[-2.5 pts] Unresolved Conflict:</span> JS file was merged with `<<<<<<< HEAD` conflict markers left in code."
+        ],
+        revisionTopic: "day1_to_3_git.html#day3-merge-conflicts",
+        chapterName: "Day 3: Removing Conflict Markers"
+      },
+      {
+        id: 16,
+        teamName: "git-test3",
+        leader: "Ranjit Kumar Yadav",
+        repo: "https://github.com/ranjit-dev-9816/git-test3",
+        score: 14.0,
+        percentile: 22.5,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.5 / 4.0",
+          m1: { name: "Ranjit Yadav", role: "HTML", marks: "2.0 / 2.0" },
+          m2: { name: "Ashmeet Raj", role: "CSS", marks: "1.0 / 2.0 (Only 2 Commits)" },
+          m3: { name: "Md Belal", role: "JS", marks: "0.0 / 2.0 (1 Bulk Commit)" },
+          prAndMerge: "2.5 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-2.0 pts] Md Belal:</span> Made only 1 single commit ('done') with full code dump, skipping 3 progressive commits.",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Ashmeet Raj:</span> Made 2 commits instead of 3."
+        ],
+        revisionTopic: "day1_to_3_git.html#terminal",
+        chapterName: "Day 1: Progressive Atomic Commits"
+      },
+      {
+        id: 17,
+        teamName: "team-techhhh",
+        leader: "Manish Nayak",
+        repo: "https://github.com/mn2399051-nayak/team-techhhh.git",
+        score: 13.0,
+        percentile: 17.5,
+        isTwoMember: true,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.5 / 4.0",
+          m1: { name: "Shreya", role: "HTML", marks: "2.0 / 3.0" },
+          m2: { name: "Khushpreet", role: "CSS", marks: "0.5 / 3.0 (Direct Push)" },
+          m3: { name: "NO ONE", role: "JS", marks: "Exempt (2-Member Rule)" },
+          prAndMerge: "1.5 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-3.0 pts] Core Violation (Khushpreet):</span> Pushed CSS code directly to `main` branch bypassing branch creation and GitHub PR.",
+          "<span class='text-rose-400 font-mono'>[-1.0 pt] Shreya:</span> Branch named `shreya-page` instead of `shreya-html-home`."
+        ],
+        revisionTopic: "day1_to_3_git.html#day3-pull-requests",
+        chapterName: "Day 3: Why PRs Matter (Never Push to Main)"
+      },
+      {
+        id: 18,
+        teamName: "Innovision",
+        leader: "Ganesh Kumar",
+        repo: "https://github.com/mosquito-png/Innovision.git",
+        score: 12.0,
+        percentile: 12.5,
+        isTwoMember: true,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.0 / 4.0",
+          m1: { name: "Deepak Kumar 201", role: "HTML", marks: "0.5 / 3.0 (1 Dump Commit)" },
+          m2: { name: "Ayush Mitra", role: "CSS", marks: "1.0 / 3.0 (Merged Locally)" },
+          m3: { name: "NO ONE", role: "JS", marks: "Exempt (2-Member Rule)" },
+          prAndMerge: "1.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-2.5 pts] Deepak Kumar 201:</span> Dumped all HTML in a single commit, zero progressive commits.",
+          "<span class='text-rose-400 font-mono'>[-2.5 pts] Ayush Mitra:</span> Merged branch locally on his laptop and pushed to main without opening a GitHub PR."
+        ],
+        revisionTopic: "day1_to_3_git.html#day3-pull-requests",
+        chapterName: "Day 3: GitHub PRs vs Local Merging"
+      },
+      {
+        id: 19,
+        teamName: "Project-purposes-",
+        leader: "Rudranil Dutta",
+        repo: "https://github.com/Rudra126/Project-purposes-.git",
+        score: 11.5,
+        percentile: 7.5,
+        isTwoMember: false,
+        flagged: false,
+        breakdown: {
+          leaderSetup: "3.5 / 4.0",
+          m1: { name: "Shubham Kumar Yadav", role: "HTML", marks: "0.0 / 2.0 (Direct Main Push)" },
+          m2: { name: "Nitish Kumar", role: "CSS", marks: "1.5 / 2.0" },
+          m3: { name: "Rudranil Dutta", role: "JS", marks: "1.5 / 2.0" },
+          prAndMerge: "1.0 / 4.0",
+          siteIntegration: "2.0 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-4.0 pts] Core Violation (Shubham Yadav):</span> Committed all HTML files directly to `main` without creating a branch.",
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] PR Missing:</span> Only 2 PRs existed in the entire repository."
+        ],
+        revisionTopic: "day1_to_3_git.html#day2-switch",
+        chapterName: "Day 2: Creating & Switching Branches"
+      },
+      {
+        id: 20,
+        teamName: "git-masters",
+        leader: "Ajit Kumar / Ajeet",
+        repo: "https://github.com/ajitkr8153-del/git-masters.git",
+        score: 11.0,
+        percentile: 2.5,
+        isTwoMember: false,
+        flagged: true,
+        breakdown: {
+          leaderSetup: "2.5 / 4.0",
+          m1: { name: "Ajit Kumar", role: "HTML", marks: "1.0 / 2.0" },
+          m2: { name: "Prity Kumari", role: "CSS", marks: "1.0 / 2.0" },
+          m3: { name: "Rahulla", role: "JS", marks: "1.0 / 2.0" },
+          prAndMerge: "1.5 / 4.0",
+          siteIntegration: "0.5 / 2.0"
+        },
+        mistakes: [
+          "<span class='text-rose-400 font-mono'>[-3.5 pts] Integrity Flag:</span> Submitted the identical repo twice under 2 different leader names ('Ajit' and 'Ajeet') with rearranged names.",
+          "<span class='text-rose-400 font-mono'>[-1.5 pts] Broken Site:</span> Relative paths to CSS and JS were broken in the merged HTML file."
+        ],
+        revisionTopic: "day1_to_3_git.html#day2-challenge",
+        chapterName: "Day 2 & 3: Team Coordination & Site Integration"
+      }
+    ];
+
+    function renderTeams(data) {
+      const container = document.getElementById('teamsContainer');
+      container.innerHTML = '';
+
+      data.forEach((t, idx) => {
+        const card = document.createElement('div');
+        card.className = `p-6 rounded-2xl border transition-all duration-200 ${
+          t.flagged 
+            ? 'bg-rose-950/20 border-rose-800/60 hover:border-rose-600' 
+            : t.score >= 18 
+              ? 'bg-slate-900/90 border-slate-800 hover:border-orange-500/50' 
+              : 'bg-slate-900/50 border-slate-800/80 hover:border-slate-700'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-bold text-slate-500">#${idx + 1}</span>
+                <h3 class="text-lg font-bold text-white">${t.teamName}</h3>
+                ${t.flagged ? '<span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-md">FLAGGED</span>' : ''}
+                ${t.isTwoMember ? '<span class="px-2 py-0.5 text-[10px] font-mono font-semibold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 rounded-md">2-MEMBER TEAM</span>' : ''}
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Leader: <strong class="text-slate-200 font-medium">${t.leader}</strong></p>
+            </div>
+            <div class="text-right">
+              <div class="text-2xl font-black ${t.score >= 18 ? 'text-emerald-400' : t.score >= 14 ? 'text-orange-400' : 'text-rose-400'} font-mono">
+                ${t.score.toFixed(1)} <span class="text-xs font-normal text-slate-500">/20</span>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-400 font-mono">${(t.score/20*100).toFixed(1)}% • <span class="text-orange-400">${t.percentile} %ile</span></div>
+            </div>
+          </div>
+
+          <!-- INDIVIDUAL MEMBER MARKS TABLE -->
+          <div class="p-3 bg-slate-950/70 border border-slate-800/90 rounded-xl mb-4 space-y-1.5 text-xs font-mono">
+            <div class="flex items-center justify-between text-slate-400 border-b border-slate-800/60 pb-1 text-[11px]">
+              <span>Role / Team Member</span>
+              <span>Awarded Score</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">⚙️ Leader Setup:</span>
+              <span class="text-orange-400 font-bold">${t.breakdown.leaderSetup}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">📄 HTML: ${t.breakdown.m1.name}</span>
+              <span class="text-slate-200">${t.breakdown.m1.marks}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">🎨 CSS: ${t.breakdown.m2.name}</span>
+              <span class="text-slate-200">${t.breakdown.m2.marks}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">⚡ JS: ${t.breakdown.m3.name}</span>
+              <span class="text-slate-200">${t.breakdown.m3.marks}</span>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-800/60 text-slate-400">
+              <span>🔀 PR Reviews &amp; Merge:</span>
+              <span class="text-slate-200 font-bold">${t.breakdown.prAndMerge}</span>
+            </div>
+          </div>
+
+          <!-- AUDIT MISTAKES LOG -->
+          <div class="mb-4">
+            <div class="text-[11px] font-semibold uppercase text-slate-400 tracking-wider mb-1.5 flex items-center gap-1">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-orange-400"></i> Detailed Mistake Audit &amp; Deductions
+            </div>
+            <ul class="text-xs text-slate-300 space-y-1.5 bg-slate-950/40 p-3 rounded-lg border border-slate-800/60">
+              ${t.mistakes.map(m => `<li class="leading-relaxed">• ${m}</li>`).join('')}
+            </ul>
+          </div>
+
+          <!-- FOOTER ACTIONS -->
+          <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs">
+            <a href="${t.repo}" target="_blank" class="inline-flex items-center gap-1.5 text-orange-400 hover:text-orange-300 font-medium">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i> Inspect Repository
+            </a>
+            <button onclick="openRevision('${t.teamName}', '${t.chapterName}', '${t.revisionTopic}')" class="inline-flex items-center gap-1 text-slate-300 hover:text-white font-semibold bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg transition">
+              <i data-lucide="book-open" class="w-3.5 h-3.5 text-orange-400"></i> Revision Guide
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function openRevision(teamName, chapterName, link) {
+      const modalContent = document.getElementById('modalContent');
+      modalContent.innerHTML = `
+        <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl mb-3">
+          <div class="text-xs text-slate-400">Team: <strong class="text-white">${teamName}</strong></div>
+          <div class="text-xs text-orange-400 mt-1 font-medium font-mono">Recommended Workshop Module: ${chapterName}</div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3.5 bg-slate-950/80 border border-slate-800 rounded-xl">
+            <div class="font-bold text-orange-300 text-sm flex items-center justify-between">
+              <span>1. Direct Workshop Lesson (${chapterName})</span>
+              <a href="${link}" target="_blank" class="text-xs text-orange-400 hover:underline flex items-center gap-1">Open Workshop Note <i data-lucide="external-link" class="w-3 h-3"></i></a>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Review the specific commands and analogies taught in your workshop file <code>day1_to_3_git.html</code>.</p>
+          </div>
+
+          <div class="p-3.5 bg-slate-950/80 border border-slate-800 rounded-xl">
+            <div class="font-bold text-slate-200 text-sm flex items-center justify-between">
+              <span>2. Progressive Commits Guide</span>
+              <a href="https://www.freecodecamp.org/news/how-to-write-better-git-commit-messages/" target="_blank" class="text-xs text-indigo-400 hover:underline flex items-center gap-1">Read Guide <i data-lucide="external-link" class="w-3 h-3"></i></a>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">How to stage partial chunks using <code>git add -p</code> and craft clear, progressive commit histories.</p>
+          </div>
+
+          <div class="p-3.5 bg-slate-950/80 border border-slate-800 rounded-xl">
+            <div class="font-bold text-slate-200 text-sm flex items-center justify-between">
+              <span>3. GitHub Pull Request Standards</span>
+              <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request" target="_blank" class="text-xs text-indigo-400 hover:underline flex items-center gap-1">Official Docs <i data-lucide="external-link" class="w-3 h-3"></i></a>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Best practices for writing pull request descriptions, comparing branch diffs, and requesting peer reviews.</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('revisionModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('revisionModal').classList.add('hidden');
+    }
+
+    // Live search
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      const filtered = teamsData.filter(t => 
+        t.teamName.toLowerCase().includes(q) ||
+        t.leader.toLowerCase().includes(q) ||
+        t.breakdown.m1.name.toLowerCase().includes(q) ||
+        t.breakdown.m2.name.toLowerCase().includes(q) ||
+        t.breakdown.m3.name.toLowerCase().includes(q)
+      );
+      renderTeams(filtered);
+    });
+
+    function filterStatus(status) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-orange-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      event.target.classList.remove('bg-slate-800', 'text-slate-300');
+      event.target.classList.add('bg-orange-600', 'text-white');
+
+      if (status === 'all') renderTeams(teamsData);
+      else if (status === 'top') renderTeams(teamsData.filter(t => t.score >= 18.0));
+      else if (status === '2p') renderTeams(teamsData.filter(t => t.isTwoMember));
+      else if (status === 'needs-fix') renderTeams(teamsData.filter(t => t.score < 14.0));
+    }
+
+    // Initial render
+    renderTeams(teamsData);
+  </script>
+</body>
+</html>
